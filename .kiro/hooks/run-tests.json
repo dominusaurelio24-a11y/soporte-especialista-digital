@@ -1,0 +1,1 @@
+{"hooks":[{"action":{"command":"node --test","cwd":"${workspaceRoot}","type":"command"},"description":"Run the full unit-test suite (target 100+ tests) when a JS file under public/js/ or tests/ is saved. Reports pass/fail in the session.","event":"file:save","filters":{"filePattern":"(public/js/.*\\.js|tests/.*\\.js)"},"name":"run-tests-on-save"}]}
