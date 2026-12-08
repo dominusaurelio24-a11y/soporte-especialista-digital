@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Especialista de Soporte — Support console (demo)</title>
+  <meta name="description" content="Demo: the inbound post-delivery support console of the Especialista de Soporte. Chat, tickets, triage, diagnosis, resolution, follow-up and day-30 rechecks for Academia Focus English and Clínica Estética Bella Piel (fictional businesses)." />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-header__name">Especialista de Soporte</h1>
+    <span class="site-header__tag">Academia Focus English — demo</span>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="#servicios" data-i18n="nav.services">Services</a>
+      <a href="#chat" data-i18n="nav.chat">Chat</a>
+      <a href="#tickets" data-i18n="nav.tickets">Tickets</a>
+      <a href="#consola" data-i18n="nav.console">Support console</a>
+      <a href="dashboard.html" data-i18n="nav.dashboard">Operator panel</a>
+      <button type="button" class="site-header__lang" id="lang-toggle" aria-label="Change language">Español</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2 data-i18n="hero.title">Post-delivery support for clients who already bought</h2>
+      <p data-i18n="hero.subtitle">You bought, we delivered — and if anything goes wrong afterwards, the Support specialist listens, triages, diagnoses, resolves, follows up and checks back on day 30.</p>
+      <p><span class="demo-note" data-i18n="hero.demoNote">Demo — fictional businesses and clients, demo prices, simulated WhatsApp, no real client is contacted.</span></p>
+      <p>
+        <label for="business-select" data-i18n="sections.business">Business</label>
+        <select id="business-select">
+          <option value="academia">Academia Focus English</option>
+          <option value="bella-piel">Clínica Estética Bella Piel</option>
+        </select>
+      </p>
+    </section>
+
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <h3 id="servicios-title" data-i18n="sections.services">Services (delivered)</h3>
+      <div id="services"><!-- filled by console.js --></div>
+    </section>
+
+    <section class="section" id="chat" aria-labelledby="chat-title">
+      <h3 id="chat-title" data-i18n="sections.chat">Support chat</h3>
+      <p class="hint" data-i18n="chat.hint">Inbound support chat: describe a problem with a delivery you already received. The simulated WhatsApp channel is labelled demo.</p>
+      <p class="hint"><span id="chat-backend-note"></span></p>
+      <ul class="chat-log" id="chat-log" aria-live="polite"></ul>
+      <form id="chat-form">
+        <label for="chat-input" class="visually-hidden" data-i18n="chat.placeholder">Write your problem or question…</label>
+        <input type="text" id="chat-input" data-i18n-placeholder="chat.placeholder" placeholder="Write your problem or question…" autocomplete="off" />
+        <button type="submit" class="button" data-i18n="chat.send">Send</button>
+      </form>
+    </section>
+
+    <section class="section" id="consola" aria-labelledby="flujo-title">
+      <h3 id="flujo-title" data-i18n="sections.flow">The support flow</h3>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span> <strong data-i18n="flow.triage">Triage</strong></li>
+        <li class="step"><span class="step-num">2</span> <strong data-i18n="flow.diagnose">Diagnose</strong></li>
+        <li class="step"><span class="step-num">3</span> <strong data-i18n="flow.resolve">Resolve</strong></li>
+        <li class="step"><span class="step-num">4</span> <strong data-i18n="flow.followup">Follow-up</strong></li>
+        <li class="step"><span class="step-num">5</span> <strong data-i18n="flow.recheck">Day-30 recheck</strong></li>
+      </ol>
+    </section>
+
+    <section class="section" id="tickets" aria-labelledby="tickets-title">
+      <h3 id="tickets-title" data-i18n="sections.tickets">Tickets</h3>
+      <div id="tickets"><!-- filled by console.js --></div>
+      <p>
+        <button type="button" class="button button--secondary" id="reset-btn" data-i18n="console.reset">Reset demo data</button>
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="nuevo-title">
+      <h3 id="nuevo-title" data-i18n="sections.newTicket">Open a new ticket</h3>
+      <form id="new-ticket-form" class="flow-form">
+        <label><span data-i18n="console.client">Client</span>
+          <input type="text" name="clientName" required /></label>
+        <label>Client ID
+          <input type="text" name="clientId" placeholder="C-1" /></label>
+        <label><span data-i18n="sections.business">Business</span>
+          <select name="businessId">
+            <option value="academia">Academia Focus English</option>
+            <option value="bella-piel">Clínica Estética Bella Piel</option>
+          </select></label>
+        <label><span data-i18n="console.channel">Channel</span>
+          <select name="channel">
+            <option value="chat">chat</option>
+            <option value="whatsapp-demo">WhatsApp (demo)</option>
+            <option value="email-demo">Email (demo)</option>
+          </select></label>
+        <label><span data-i18n="console.subject">Subject</span>
+          <input type="text" name="subject" required /></label>
+        <label><span data-i18n="console.description">Description</span>
+          <textarea name="description" rows="3"></textarea></label>
+        <button type="submit" class="button" data-i18n="console.openTicket">Open ticket</button>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="detalle-title">
+      <h3 id="detalle-title" data-i18n="sections.detail">Ticket detail</h3>
+      <div id="ticket-detail"><!-- filled by console.js --></div>
+    </section>
+
+    <section class="section" aria-labelledby="plantillas-title">
+      <h3 id="plantillas-title" data-i18n="sections.templates">Message templates</h3>
+      <div id="templates"><!-- filled by console.js --></div>
+    </section>
+
+    <section class="section" aria-labelledby="revisiones-title">
+      <h3 id="revisiones-title" data-i18n="sections.rechecks">Day-30 rechecks</h3>
+      <div id="rechecks"><!-- filled by console.js --></div>
+    </section>
+
+    <section class="section" aria-labelledby="retro-title">
+      <h3 id="retro-title" data-i18n="sections.feedback">Feedback to Cerebro Digital</h3>
+      <div id="feedback"><!-- filled by console.js --></div>
+    </section>
+
+    <section class="section" aria-labelledby="metricas-title">
+      <h3 id="metricas-title" data-i18n="sections.metrics">Metrics</h3>
+      <div id="metrics"><!-- filled by console.js --></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">Academia Focus English and Clínica Estética Bella Piel are fictional businesses created for this demo. Fictional addresses and phones. The Support specialist serves clients who already bought and were delivered.</p>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/catalog-bella-piel.js"></script>
+  <script src="js/soporte.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/console.js"></script>
+  <script>
+    // Live-AI backend URL: set window.SOPORTE_BACKEND_URL to
+    // the Render URL at deploy time. Empty by default — the console
+    // then uses the rule-based engine, so the demo never breaks
+    // when the backend is not deployed yet.
+    (function () {
+      window.SOPORTE_BACKEND_URL = 'https://soporte-v1-backend.onrender.com';
+    window.SoporteConsole.initConsole(document);
+    }());
+  </script>
+</body>
+</html>
