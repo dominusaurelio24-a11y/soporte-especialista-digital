@@ -1,0 +1,1 @@
+{"mcpServers":{"soporte-catalogue":{"args":["server/mcp-soporte.js"],"command":"node","cwd":"${workspaceFolder}","description":"Soporte V1 — read-only tools: support-catalog, support-triage, support-templates and support-metrics","disabled":false,"env":{}}}}
